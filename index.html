@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ansh Deep - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fff3e0 0%, #fce4ec 100%);
+            color: #333;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        header h1 {
+            font-size: 3.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            animation: fadeIn 1s ease-out forwards;
+        }
+
+        header p {
+            font-size: 1.3em;
+            margin-top: 10px;
+            animation: slideIn 1s ease-out forwards;
+            opacity: 0;
+        }
+
+        nav {
+            background: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #e91e63;
+            font-weight: bold;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            background: white;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 15px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .section h2 {
+            color: #e91e63;
+            border-bottom: 3px solid #ff9a9e;
+            padding-bottom: 10px;
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+
+        .section p {
+            font-size: 1em;
+            line-height: 1.8;
+        }
+
+        .hobby-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .hobby-card {
+            background: linear-gradient(135deg, #fce4ec 0%, #fff3e0 100%);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 5px solid #ff9a9e;
+            transition: all 0.3s ease;
+        }
+
+        .hobby-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .hobby-card h3 {
+            margin-top: 0;
+            color: #c2185b;
+            font-size: 1.4em;
+        }
+
+        .hobby-card p {
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff9a9e 0%, #e91e63 100%);
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 25px;
+            margin-top: 15px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, #e91e63 0%, #ff9a9e 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #fecfef 0%, #ff9a9e 100%);
+            color: white;
+            margin-top: 40px;
+            font-size: 0.9em;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .section:nth-child(1) { animation-delay: 0.2s; }
+        .section:nth-child(2) { animation-delay: 0.4s; }
+        .section:nth-child(3) { animation-delay: 0.6s; }
+        .section:nth-child(4) { animation-delay: 0.8s; }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.5em; }
+            header p { font-size: 1em; }
+            .section { padding: 20px; }
+            .hobby-grid { grid-template-columns: 1fr; }
+            nav ul { flex-direction: column; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Ansh Deep</h1>
+        <p>Student | Manga Reader | Guitarist</p>
+        <p>Narkatiaganj, Bihar, India</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#hobbies">Hobbies</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        
+        <div class="section" id="about">
+            <h2>👋 About Me</h2>
+            <p>
+                Hello! I am Ansh Deep, a passionate 9th-grade student from Narkatiaganj, Bihar, India. 
+                I love exploring new worlds through books and expressing myself through music. 
+                I believe in continuous learning and self-improvement.
+            </p>
+            <p>
+                My journey is all about discovering new things, learning from experiences, and sharing 
+                my passion with others. I am always eager to learn new skills and grow as a person.
+            </p>
+            <p>
+                <strong>📍 Location:</strong> Narkatiaganj, Bihar, India<br>
+                <strong>🎓 Class:</strong> 9th Grade<br>
+                <strong>🎯 Goal:</strong> To become a better version of myself every day
+            </p>
+        </div>
+
+        <div class="section" id="hobbies">
+            <h2>🎨 My Hobbies</h2>
+            <div class="hobby-grid">
+                
+                <div class="hobby-card">
+                    <h3>📚 Reading Manga & Manhwa</h3>
+                    <p>I read manga and manhwa from different genres like action, adventure, and fantasy.</p>
+                    <p><strong>What I Learned:</strong> Imagination, patience, and understanding different cultures.</p>
+                    <p><strong>Favorite Genres:</strong> Action, Adventure, Fantasy, Romance</p>
+                    <p><strong>Time Spent:</strong> 2-3 hours daily</p>
+                </div>
+
+                <div class="hobby-card">
+                    <h3>📖 Reading Novels</h3>
+                    <p>I enjoy reading novels that challenge my thinking and expand my vocabulary.</p>
+                    <p><strong>What I Learned:</strong> Focus, empathy, and better communication skills.</p>
+                    <p><strong>Favorite Authors:</strong> Classic Literature, Modern Fiction</p>
+                    <p><strong>Books Read:</strong> 50+ books this year</p>
+                </div>
+
+                <div class="hobby-card">
+                    <h3>🎸 Playing Guitar</h3>
+                    <p>I practice guitar regularly and learn new songs and chords.</p>
+                    <p><strong>What I Learned:</strong> Discipline, creativity, and patience through practice.</p>
+                    <p><strong>Skills:</strong> Chords, Strumming, Fingerpicking</p>
+                    <p><strong>Practice Time:</strong> 1 hour daily</p>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="section" id="skills">
+            <h2>🚀 My Skills</h2>
+            <div class="skills-container">
+                <span class="skill-tag">Reading</span>
+                <span class="skill-tag">Guitar</span>
+                <span class="skill-tag">Creativity</span>
+                <span class="skill-tag">Discipline</span>
+                <span class="skill-tag">Teamwork</span>
+                <span class="skill-tag">Communication</span>
+                <span class="skill-tag">Time Management</span>
+                <span class="skill-tag">Learning</span>
+            </div>
+        </div>
+
+        <div class="section" id="education">
+            <h2>🎓 Education</h2>
+            <div class="education-item">
+                <h3>Current School</h3>
+                <p>Class 9th | Narkatiaganj, Bihar</p>
+                <p>Focus: Learning new things and improving grades</p>
+            </div>
+            <div class="education-item">
+                <h3>Future Goals</h3>
+                <p>Want to pursue higher education in a field I love</p>
+                <p>Always ready to learn new skills</p>
+            </div>
+        </div>
+
+        <div class="section" id="contact">
+            <h2>📧 Contact Me</h2>
+            <p>I would love to connect and share more about my hobbies!</p>
+            <p><strong>Email:</strong> [Your Email Here]</p>
+            <a href="mailto:[Your Email Here]" class="btn">Send Me an Email</a>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Ansh Deep. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('.section');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+
+</body>
+</html>
